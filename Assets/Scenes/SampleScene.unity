@@ -350,7 +350,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e218e688ef1446f40bfc3c97ed3b0e98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  dmg: 5
 --- !u!1 &317453091
 GameObject:
   m_ObjectHideFlags: 0
@@ -367,7 +366,6 @@ GameObject:
   - component: {fileID: 317453099}
   - component: {fileID: 317453098}
   - component: {fileID: 317453100}
-  - component: {fileID: 317453101}
   m_Layer: 0
   m_Name: PlayerOne
   m_TagString: Untagged
@@ -624,25 +622,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   p1: {fileID: 317453100}
-  p2: {fileID: 0}
+  p2: {fileID: 317453100}
   HPtext: {fileID: 833107405}
-  P1Attacks: {fileID: 317453101}
-  health: 0
-  dmg: 0
---- !u!114 &317453101
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 317453091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebabe78370f3f0a48a4e30d34e293fc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::P1Attacks
-  p1: {fileID: 317453100}
-  Punche: {fileID: 161148267}
+  punch: {fileID: 161148267}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1000,7 +982,6 @@ GameObject:
   - component: {fileID: 567264136}
   - component: {fileID: 567264135}
   - component: {fileID: 567264134}
-  - component: {fileID: 567264132}
   - component: {fileID: 567264139}
   - component: {fileID: 567264140}
   m_Layer: 0
@@ -1026,24 +1007,6 @@ Transform:
   - {fileID: 665544822}
   m_Father: {fileID: 1477202243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &567264132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 567264130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7b98256c7ed53f4bb9c7020c32d288a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  p1: {fileID: 567264132}
-  p2: {fileID: 0}
-  HPtext: {fileID: 833107405}
-  P1Attacks: {fileID: 0}
-  health: 0
-  dmg: 0
 --- !u!82 &567264134
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1258,7 +1221,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dba3133a29e72f4fac3049ef9226771, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::P2Attacks
-  p2: {fileID: 567264132}
+  p1: {fileID: 317453100}
+  p2: {fileID: 0}
   Punche: {fileID: 665544823}
 --- !u!114 &567264140
 MonoBehaviour:
@@ -1325,7 +1289,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e218e688ef1446f40bfc3c97ed3b0e98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  dmg: 5
 --- !u!65 &665544824
 BoxCollider:
   m_ObjectHideFlags: 0
