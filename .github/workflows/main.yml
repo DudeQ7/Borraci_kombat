@@ -2,6 +2,11 @@ name: Build
 on:
   push:
     branches: [main]
+    paths:
+       - 'Assets/**'
+       - 'Packages/**'
+       - 'ProjectSettings/**'
+       - '.github/workflows/**'
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,7 +30,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           lfs: true
-          fetch-depth: 0
       # Wersja release'u = MAJOR.MINOR z Unity (Project Settings -> Player -> Version)
       # + numer uruchomienia workflow jako PATCH. Dzięki temu każdy push na main
       # daje nowy, unikalny tag (np. 0.1.12), a MAJOR.MINOR zmieniasz w Unity.
@@ -55,7 +59,8 @@ jobs:
         with:
           targetPlatform: StandaloneWindows64
           buildsPath: Builds
-          versioning: Semantic
+          versioning: Custom 
+          version: ${{ steps.ver.outputs.version }}
       - uses: actions/upload-artifact@v7
         with:
           name: Boracci_kombat-v${{ steps.ver.outputs.version }}-Win64
