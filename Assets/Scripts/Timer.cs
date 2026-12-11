@@ -4,8 +4,9 @@ using System;
 
 public class Timer : MonoBehaviour
 {
-    public float time = 99f;
-    public TextMeshProUGUI timer;
+    [SerializeField] private float time = 99f;
+    [SerializeField] private TextMeshProUGUI timer;
+    private bool isTimeRunning = true;
     void Start()
     {
         timer = gameObject.GetComponent<TextMeshProUGUI>();
@@ -13,17 +14,31 @@ public class Timer : MonoBehaviour
 
     void Update()
     {
-        time -= Time.deltaTime;
+        if((isTimeRunning)&&(time <= 0))
+        {
+            time -= Time.deltaTime;
+            time = 0;
+            isTimeRunning = false;
+            timeUp();
+        }
         timer.text = Math.Ceiling(time).ToString();
     }
 
     public void timeUp()
     {
-
+        if (isTimeRunning)
+        {
+            isTimeRunning = true;
+        }
+        else
+        {
+            isTimeRunning = false;
+        }
     }
-    
+
     public void resetTime(float f = 99)
     {
         time = f;
+        isTimeRunning = true;
     }
 }

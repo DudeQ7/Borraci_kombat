@@ -5,14 +5,12 @@ public class MouseLook : MonoBehaviour
     public float mouseSensitivity = 150f;
     public Transform playerBody;
     private float xRotation = 0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
