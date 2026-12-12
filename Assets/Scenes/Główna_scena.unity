@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 317453097}
   - component: {fileID: 317453099}
   - component: {fileID: 317453100}
+  - component: {fileID: 317453101}
   m_Layer: 0
   m_Name: BluePlayer
   m_TagString: Untagged
@@ -376,6 +377,19 @@ MonoBehaviour:
   jumpAction: {fileID: -8494973871227253053, guid: 55c1fa9ba6422e343b4db3d252091c5a, type: 3}
   speed: 5
   jumpForce: 10
+--- !u!114 &317453101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317453091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea970bc956da11b49aa937306cccd79d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  MaxHealth: 100
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1292,6 +1306,7 @@ GameObject:
   - component: {fileID: 1907682618}
   - component: {fileID: 1907682617}
   - component: {fileID: 1907682622}
+  - component: {fileID: 1907682623}
   m_Layer: 0
   m_Name: RedPlayer
   m_TagString: Untagged
@@ -1534,6 +1549,19 @@ MonoBehaviour:
   jumpAction: {fileID: -904846690585940170, guid: 55c1fa9ba6422e343b4db3d252091c5a, type: 3}
   speed: 5
   jumpForce: 10
+--- !u!114 &1907682623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907682614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea970bc956da11b49aa937306cccd79d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  MaxHealth: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
