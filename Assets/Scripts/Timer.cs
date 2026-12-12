@@ -7,33 +7,26 @@ public class Timer : MonoBehaviour
     [SerializeField] private float time = 99f;
     [SerializeField] private TextMeshProUGUI timer;
     private bool isTimeRunning = true;
-    void Start()
-    {
-        timer = gameObject.GetComponent<TextMeshProUGUI>();
-    }
 
     void Update()
     {
-        if((isTimeRunning)&&(time <= 0))
+        if(isTimeRunning)
         {
             time -= Time.deltaTime;
-            time = 0;
-            isTimeRunning = false;
-            timeUp();
+            if (time <= 0)
+            {
+                time = 0;
+                isTimeRunning = false;
+                timeUp();
+            }
+
         }
-        timer.text = Math.Ceiling(time).ToString();
+    timer.text = Math.Ceiling(time).ToString();
     }
 
     public void timeUp()
     {
-        if (isTimeRunning)
-        {
-            isTimeRunning = true;
-        }
-        else
-        {
-            isTimeRunning = false;
-        }
+        Debug.Log("Time's up!");
     }
 
     public void resetTime(float f = 99)
