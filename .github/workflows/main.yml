@@ -1,17 +1,18 @@
 name: Build
-
 on:
   push:
     branches: [main]
+    paths:
+       - 'Assets/**'
+       - 'Packages/**'
+       - 'ProjectSettings/**'
+       - '.github/workflows/**'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,18 +27,29 @@ jobs:
           sudo docker image prune --all --force || true
           sudo apt-get clean
           df -h /
-
       - uses: actions/checkout@v7
         with:
           lfs: true
-          fetch-depth: 0
-
+      # Wersja release'u = MAJOR.MINOR z Unity (Project Settings -> Player -> Version)
+      # + numer uruchomienia workflow jako PATCH. Dzięki temu każdy push na main
+      # daje nowy, unikalny tag (np. 0.1.12), a MAJOR.MINOR zmieniasz w Unity.
+      - name: Compute release version
+        id: ver
+        run: |
+          base=$(grep -m1 'bundleVersion:' ProjectSettings/ProjectSettings.asset | awk '{print $2}' | tr -d '\r')
+          if [ -z "$base" ]; then
+            echo "Nie znaleziono bundleVersion w ProjectSettings.asset" >&2
+            exit 1
+          fi
+          major_minor="${base%.*}"
+          version="${major_minor}.${GITHUB_RUN_NUMBER}"
+          echo "bundleVersion=${base} -> release version=${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v6
         with:
           path: Library
           key: Library-Win64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-Win64-
-
       - uses: game-ci/unity-builder@v6
         id: build
         env:
@@ -47,22 +59,20 @@ jobs:
         with:
           targetPlatform: StandaloneWindows64
           buildsPath: Builds
-          versioning: Semantic
-
+          versioning: Custom 
+          version: ${{ steps.ver.outputs.version }}
       - uses: actions/upload-artifact@v7
         with:
-          name: Boracci_kombat-v${{ steps.build.outputs.buildVersion }}-Win64
+          name: Boracci_kombat-v${{ steps.ver.outputs.version }}-Win64
           path: Builds/StandaloneWindows64
-
       - name: Zip
         if: github.ref == 'refs/heads/main'
-        run: cd Builds/StandaloneWindows64 && zip -r ../../Boracci_kombat-v${{ steps.build.outputs.buildVersion }}-win64.zip .
-
+        run: cd Builds/StandaloneWindows64 && zip -r ../../Boracci_kombat-v${{ steps.ver.outputs.version }}-win64.zip .
       - uses: softprops/action-gh-release@v3
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: v${{ steps.build.outputs.buildVersion }}
-          name: Boracci_kombat v${{ steps.build.outputs.buildVersion }}
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Boracci_kombat v${{ steps.ver.outputs.version }}
           prerelease: false
           make_latest: true
           generate_release_notes: true

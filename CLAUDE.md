@@ -1,4 +1,4 @@
-# CLAUDE.md: Borraci Kombat
+# CLAUDE.md: Boracci_kombat
 
 @AGENTS.md
 
@@ -9,4 +9,4 @@
 - Przed radą o skrypcie przeczytaj aktualną wersję pliku z dysku. Nie polegaj na pamięci.
 - Przy każdej odpowiedzi: co, dlaczego, jak, gdzie w dokumentacji, jak zweryfikować.
 - Nie masz dostępu do edytora Unity ani Windowsa autora. Powiedz to wprost i poproś o screen lub komendę do uruchomienia przez autora.
-- Nie dodawaj siebie do commitów lub Pull Requestów
+- Nie dodajesz siebie do commitów
