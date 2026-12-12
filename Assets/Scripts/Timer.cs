@@ -4,28 +4,34 @@ using System;
 
 public class Timer : MonoBehaviour
 {
-    public float time = 99f;
-    public TextMeshProUGUI timer;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        timer = gameObject.GetComponent<TextMeshProUGUI>();
-    }
+    [SerializeField] private float time = 99f;
+    [SerializeField] private TextMeshProUGUI timer;
+    private bool isTimeRunning = true;
 
-    // Update is called once per frame
     void Update()
     {
-        time -= Time.deltaTime;
-        timer.text = Math.Ceiling(time).ToString();
+        if(isTimeRunning)
+        {
+            time -= Time.deltaTime;
+            if (time <= 0)
+            {
+                time = 0;
+                isTimeRunning = false;
+                timeUp();
+            }
+
+        }
+    timer.text = Math.Ceiling(time).ToString();
     }
 
     public void timeUp()
     {
-
+        Debug.Log("Time's up!");
     }
-    
+
     public void resetTime(float f = 99)
     {
         time = f;
+        isTimeRunning = true;
     }
 }

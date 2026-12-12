@@ -9,3 +9,4 @@
 - Przed radą o skrypcie przeczytaj aktualną wersję pliku z dysku. Nie polegaj na pamięci.
 - Przy każdej odpowiedzi: co, dlaczego, jak, gdzie w dokumentacji, jak zweryfikować.
 - Nie masz dostępu do edytora Unity ani Windowsa autora. Powiedz to wprost i poproś o screen lub komendę do uruchomienia przez autora.
+- Nie dodajesz siebie do commitów
