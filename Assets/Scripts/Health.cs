@@ -11,6 +11,7 @@ public class Health : MonoBehaviour
     {
         Debug.Log("Player has died.");
     }
+    public float HealthStatus => (float)CurrentHealth / MaxHealth;
     public void TakeDamage( int ammount)
     {
         CurrentHealth -= ammount;
