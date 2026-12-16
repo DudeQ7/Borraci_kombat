@@ -6,6 +6,7 @@ public class Timer : MonoBehaviour
 {
     [SerializeField] private float time = 99f;
     [SerializeField] private TextMeshProUGUI timer;
+    [SerializeField] private GameManager gameManager;
     private bool isTimeRunning = true;
 
     void Update()
@@ -26,7 +27,7 @@ public class Timer : MonoBehaviour
 
     public void timeUp()
     {
-        Debug.Log("Time's up!");
+        gameManager.EndRound();
     }
 
     public void resetTime(float f = 99)

@@ -2,14 +2,16 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     [SerializeField] private int MaxHealth = 100;
+    [SerializeField] private GameManager gameManager;
     private int CurrentHealth; 
     private void Start()
     {
         CurrentHealth = MaxHealth;
     }
+    [ContextMenu("Take Damage")]
     private void Die()
     {
-        Debug.Log("Player has died.");
+        gameManager.EndRound();
     }
     public float HealthStatus => (float)CurrentHealth / MaxHealth;
     public void TakeDamage( int ammount)
