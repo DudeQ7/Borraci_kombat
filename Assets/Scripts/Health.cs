@@ -11,7 +11,7 @@ public class Health : MonoBehaviour
     [ContextMenu("Take Damage")]
     private void Die()
     {
-        gameManager.EndRound();
+        gameManager.EndRound(this);
     }
     public float HealthStatus => (float)CurrentHealth / MaxHealth;
     public void TakeDamage( int ammount)

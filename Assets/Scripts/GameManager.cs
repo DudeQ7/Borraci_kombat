@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] private Health playerHealth;
     public bool isGameOver = false;
     void Start()
     {
@@ -14,7 +15,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    public void EndRound()
+    public void EndRound(Health loser)
     {
         if(isGameOver)
         {

@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: P1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
-  m_sharedMaterial: {fileID: -7229109802362408605, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1208,8 +1208,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 99
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
-  m_sharedMaterial: {fileID: -7229109802362408605, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1298,9 +1298,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869d1b8f743bda04fad2a053a9d65d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  time: 5
-  timer: {fileID: 1186654679}
-  gameManager: {fileID: 824747163}
+  time: 100
+  timer: {fileID: 1237337296}
+  gameManager: {fileID: 0}
 --- !u!1 &1237337294
 GameObject:
   m_ObjectHideFlags: 0
@@ -1360,8 +1360,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: P2
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
-  m_sharedMaterial: {fileID: -7229109802362408605, guid: c5d45aeb8224cd04fac7f3119ffe5a2e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

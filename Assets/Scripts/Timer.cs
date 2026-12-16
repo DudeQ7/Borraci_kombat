@@ -27,7 +27,7 @@ public class Timer : MonoBehaviour
 
     public void timeUp()
     {
-        gameManager.EndRound();
+        gameManager.EndRound(null);
     }
 
     public void resetTime(float f = 99)
