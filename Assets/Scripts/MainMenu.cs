@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
@@ -11,6 +12,14 @@ public class MainMenu : MonoBehaviour
     {
         startButton.onClick.AddListener(navigator.LoadGame);
         quitButton.onClick.AddListener(navigator.Quit);
+    }
+
+    private void Start()
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(startButton.gameObject);
+        }
     }
 
     private void OnDestroy()

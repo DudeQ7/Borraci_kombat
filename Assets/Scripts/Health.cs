@@ -17,7 +17,7 @@ public class Health : MonoBehaviour, IRoundListener
 
     public int CurrentHealth => currentHealth;
     public bool IsDead => currentHealth <= 0;
-    public float HealthStatus => (float)currentHealth / maxHealth;
+    public float HealthStatus => maxHealth > 0 ? (float)currentHealth / maxHealth : 0f;
 
     private void Awake()
     {

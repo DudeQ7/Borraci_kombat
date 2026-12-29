@@ -33,8 +33,12 @@ public class ResultScreen : MonoBehaviour, IRoundListener
     public void OnRoundEnded(RoundResult result)
     {
         resultText.text = GetResultLabel(result.Outcome);
-        scoreText.text = $"{result.Player1Wins} : {result.Player2Wins}";
+        scoreText.text = $"{result.Player1Score} : {result.Player2Score}";
         panel.SetActive(true);
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(restartButton.gameObject);
+        }
     }
 
     private static string GetResultLabel(RoundOutcome outcome)

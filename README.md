@@ -83,7 +83,7 @@ Lightmapa **nie jest jeszcze wypalona** (wymaga Unity Editora), a `Directional L
 
 1. Otwórz `Główna_scena`, zaznacz `Directional Light` i ustaw **Mode** na `Baked` (albo `Mixed`).
 2. Zaznacz obiekty nieruchome (`Arena`, `Plane`) i włącz **Static → Contribute GI**.
-3. **Window → Rendering → Lighting → Generate Lighting**.
+3. W **Window → Rendering → Lighting** ustaw Lightmapper na `Progressive GPU` albo `CPU`, potem **Generate Lighting**.
 4. Zatwierdź w repozytorium wygenerowane pliki z folderu `Assets/Scenes/Główna_scena/`.
 
 ## Status

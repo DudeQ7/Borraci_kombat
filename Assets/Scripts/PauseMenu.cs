@@ -37,7 +37,8 @@ public class PauseMenu : MonoBehaviour
         pauseAction.Disable();
         if (isPaused)
         {
-            Resume();
+            isPaused = false;
+            Time.timeScale = 1f;
         }
     }
 
@@ -65,6 +66,10 @@ public class PauseMenu : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         panel.SetActive(true);
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+        }
     }
 
     private void Resume()

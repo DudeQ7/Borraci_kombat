@@ -22,6 +22,15 @@ public class Timer : MonoBehaviour, IRoundListener
         remaining = roundDuration;
     }
 
+    private void Start()
+    {
+        // Standalone scenes without a RoundManager (e.g. Timer.unity) keep the old behaviour: count down at once.
+        if (FindFirstObjectByType<RoundManager>() == null)
+        {
+            OnRoundStarted();
+        }
+    }
+
     private void Update()
     {
         if (!isRunning)
