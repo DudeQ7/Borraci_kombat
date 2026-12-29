@@ -1,27 +1,66 @@
+using System;
 using UnityEngine;
-public class Health : MonoBehaviour
+using UnityEngine.Serialization;
+
+public class Health : MonoBehaviour, IRoundListener
 {
-    [SerializeField] private int MaxHealth = 100;
-    [SerializeField] private GameManager gameManager;
-    private int CurrentHealth; 
-    private void Start()
+    [SerializeField, FormerlySerializedAs("MaxHealth")] private int maxHealth = 100;
+
+    private int currentHealth;
+    private bool canTakeDamage = true;
+
+    /// <summary>Raised once, at the moment health reaches zero.</summary>
+    public event Action<Health> Died;
+
+    /// <summary>Raised whenever the health value changes (damage or reset).</summary>
+    public event Action Changed;
+
+    public int CurrentHealth => currentHealth;
+    public bool IsDead => currentHealth <= 0;
+    public float HealthStatus => (float)currentHealth / maxHealth;
+
+    private void Awake()
     {
-        CurrentHealth = MaxHealth;
+        currentHealth = maxHealth;
     }
-    [ContextMenu("Take Damage")]
-    private void Die()
+
+    public void TakeDamage(int amount)
     {
-        gameManager.EndRound(this);
-    }
-    public float HealthStatus => (float)CurrentHealth / MaxHealth;
-    public void TakeDamage( int ammount)
-    {
-        CurrentHealth -= ammount;
-        CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
-        if(CurrentHealth <= 0)
+        if (!canTakeDamage || IsDead || amount <= 0)
         {
-            Die();
+            return;
+        }
+
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0, maxHealth);
+        Changed?.Invoke();
+
+        if (IsDead)
+        {
+            Died?.Invoke(this);
         }
     }
-    
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        Changed?.Invoke();
+    }
+
+    public void OnRoundStarted()
+    {
+        canTakeDamage = true;
+        ResetHealth();
+    }
+
+    public void OnRoundEnded(RoundResult result)
+    {
+        canTakeDamage = false;
+    }
+
+    // Temporary test hooks (right click the component header -> menu entry). Remove once combat exists.
+    [ContextMenu("Test/Take 25 damage")]
+    private void TestTakeDamage() => TakeDamage(25);
+
+    [ContextMenu("Test/Kill")]
+    private void TestKill() => TakeDamage(maxHealth);
 }

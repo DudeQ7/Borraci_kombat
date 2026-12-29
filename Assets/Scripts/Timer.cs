@@ -1,38 +1,73 @@
+using System;
 using TMPro;
 using UnityEngine;
-using System;
+using UnityEngine.Serialization;
 
-public class Timer : MonoBehaviour
+public class Timer : MonoBehaviour, IRoundListener
 {
-    [SerializeField] private float time = 99f;
-    [SerializeField] private TextMeshProUGUI timer;
-    [SerializeField] private GameManager gameManager;
-    private bool isTimeRunning = true;
+    [SerializeField, FormerlySerializedAs("time")] private float roundDuration = 99f;
+    [SerializeField, FormerlySerializedAs("timer")] private TextMeshProUGUI timerText;
 
-    void Update()
+    private float remaining;
+    private int displayedSeconds = -1;
+    private bool isRunning;
+
+    /// <summary>Raised once when the countdown reaches zero.</summary>
+    public event Action TimeUp;
+
+    public float Remaining => remaining;
+
+    private void Awake()
     {
-        if(isTimeRunning)
+        remaining = roundDuration;
+    }
+
+    private void Update()
+    {
+        if (!isRunning)
         {
-            time -= Time.deltaTime;
-            if (time <= 0)
-            {
-                time = 0;
-                isTimeRunning = false;
-                timeUp();
-            }
-
+            return;
         }
-    timer.text = Math.Ceiling(time).ToString();
+
+        remaining -= Time.deltaTime;
+        if (remaining <= 0f)
+        {
+            remaining = 0f;
+            isRunning = false;
+            Refresh();
+            TimeUp?.Invoke();
+            return;
+        }
+
+        Refresh();
     }
 
-    public void timeUp()
+    public void OnRoundStarted()
     {
-        gameManager.EndRound(null);
+        remaining = roundDuration;
+        isRunning = true;
+        Refresh();
     }
 
-    public void resetTime(float f = 99)
+    public void OnRoundEnded(RoundResult result)
     {
-        time = f;
-        isTimeRunning = true;
+        isRunning = false;
+    }
+
+    private void Refresh()
+    {
+        if (timerText == null)
+        {
+            return;
+        }
+
+        int seconds = Mathf.CeilToInt(remaining);
+        if (seconds == displayedSeconds)
+        {
+            return;
+        }
+
+        displayedSeconds = seconds;
+        timerText.text = seconds.ToString();
     }
 }

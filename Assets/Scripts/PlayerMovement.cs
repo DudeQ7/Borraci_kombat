@@ -1,71 +1,122 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
-public class PlayerMovement : MonoBehaviour
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerMovement : MonoBehaviour, IRoundListener
 {
-    public Rigidbody rb;
-    public InputActionReference moveAction, punchAction, jumpAction;
-    private float moveX,X,Y,Z;
-    private int count = 0;
-    public float speed = 5f,jumpForce =10f;
-    private bool jumpRequested; 
-    private bool isGrounded => count >0;
-   
-    void Start()
+    private const string GroundTag = "Ground";
+
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private InputActionReference punchAction;
+    [SerializeField] private InputActionReference jumpAction;
+    [SerializeField] private float speed = 5f;
+    [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float fallAcceleration = 10f;
+
+    private float moveInput;
+    private int groundContacts;
+    private bool jumpRequested;
+    private bool controlEnabled = true;
+    private Vector3 spawnPosition;
+    private Quaternion spawnRotation;
+
+    private bool IsGrounded => groundContacts > 0;
+
+    private void Awake()
     {
-        rb = GetComponent<Rigidbody>();    
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody>();
+        }
+
+        spawnPosition = transform.position;
+        spawnRotation = transform.rotation;
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            count++;
-        }
-    }
-    void OnCollisionExit(Collision collision)
-    {
-        if (count >0)
-        {
-            count--;
-        }
-    }
-    void OnEnable()
+    private void OnEnable()
     {
         moveAction.action.Enable();
         punchAction.action.Enable();
         jumpAction.action.Enable();
     }
-    void OnDisable()
+
+    private void OnDisable()
     {
         moveAction.action.Disable();
         punchAction.action.Disable();
         jumpAction.action.Disable();
     }
-    void Update()
+
+    private void OnCollisionEnter(Collision collision)
     {
-        moveX = moveAction.action.ReadValue<float>();
-        bool jumpPressed = jumpAction.action.WasPressedThisFrame();
-        if (jumpPressed)
+        if (collision.gameObject.CompareTag(GroundTag))
+        {
+            groundContacts++;
+        }
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.CompareTag(GroundTag) && groundContacts > 0)
+        {
+            groundContacts--;
+        }
+    }
+
+    private void Update()
+    {
+        // No input once the round is over, and none while the game is paused (timeScale 0).
+        if (!controlEnabled || Time.timeScale <= 0f)
+        {
+            moveInput = 0f;
+            jumpRequested = false;
+            return;
+        }
+
+        moveInput = moveAction.action.ReadValue<float>();
+        if (jumpAction.action.WasPressedThisFrame())
         {
             jumpRequested = true;
         }
     }
-    void FixedUpdate()
+
+    private void FixedUpdate()
     {
-        X = moveX * speed;
-        Y = rb.linearVelocity.y;
-        Z = rb.linearVelocity.z;
-        if ((jumpRequested)&&(isGrounded))
+        Vector3 velocity = rb.linearVelocity;
+        float x = moveInput * speed;
+        float y = velocity.y;
+
+        if (jumpRequested && IsGrounded)
         {
-            Y = jumpForce;
+            y = jumpForce;
         }
         jumpRequested = false;
-        if ((Y < 0) && (!isGrounded)) 
-            {
-                rb.AddForce(Vector3.down * 10f, ForceMode.Acceleration);    
-            }
-        rb.linearVelocity = new Vector3(X, Y, Z);
-        
+
+        if (y < 0f && !IsGrounded)
+        {
+            rb.AddForce(Vector3.down * fallAcceleration, ForceMode.Acceleration);
+        }
+
+        rb.linearVelocity = new Vector3(x, y, velocity.z);
+    }
+
+    public void OnRoundStarted()
+    {
+        rb.position = spawnPosition;
+        rb.rotation = spawnRotation;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        moveInput = 0f;
+        jumpRequested = false;
+        controlEnabled = true;
+    }
+
+    public void OnRoundEnded(RoundResult result)
+    {
+        controlEnabled = false;
+        moveInput = 0f;
+        jumpRequested = false;
     }
 }
-
