@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 /// <summary>Pause on Esc (or gamepad Start) through the Input System. Freezes the game with timeScale 0.</summary>
 public class PauseMenu : MonoBehaviour

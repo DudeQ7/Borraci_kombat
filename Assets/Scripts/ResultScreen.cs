@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 /// <summary>Shows the round result ("P1 WINS" / "P2 WINS" / "DRAW") with Restart and Menu buttons.</summary>
 public class ResultScreen : MonoBehaviour, IRoundListener
